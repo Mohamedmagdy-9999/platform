@@ -1,0 +1,59 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
+
+/** One action of an admin account. Shown under "Team logs". */
+class TeamLog extends Model
+{
+    protected $guarded = [];
+
+    const ACTIONS = ['login', 'logout', 'failed_login', 'add', 'edit', 'delete', 'status', 'cancel'];
+
+    public static function ready()
+    {
+        return Schema::hasTable('team_logs');
+    }
+
+    // A failure to write the log must never break what the admin was doing
+    public static function record($admin, $action, $section = null, $details = null)
+    {
+        try {
+            if (!$admin || !static::ready()) {
+                return;
+            }
+
+            static::create([
+                'admin_id'   => $admin->id,
+                'admin_name' => $admin->name,
+                'is_team'    => (bool) $admin->is_team,
+                'action'     => $action,
+                'section'    => $section,
+                'details'    => $details ? Str::limit($details, 1000) : null,
+                'ip'         => request()->ip(),
+            ]);
+        } catch (\Throwable $e) {
+            report($e);
+        }
+    }
+
+    public static function sections()
+    {
+        return array_merge(array_keys(Admin::PERMISSIONS), ['account']);
+    }
+
+    public static function sectionFor($route)
+    {
+        foreach (Admin::PERMISSIONS as $section => $patterns) {
+            if (Str::is(Arr::flatten($patterns), (string) $route)) {
+                return $section;
+            }
+        }
+
+        return null;
+    }
+}

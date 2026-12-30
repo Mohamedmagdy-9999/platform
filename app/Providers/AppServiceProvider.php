@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Blade;
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     *
+     * @return void
+     */
+    public function register()
+    {
+        //
+    }
+
+    /**
+     * Bootstrap any application services.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        Paginator::useBootstrap();
+
+        // @allowed('admin.plan.store') ... @endallowed, see App\Models\Admin
+        Blade::if('allowed', function ($route) {
+            $admin = auth()->guard('admin')->user();
+
+            return $admin && $admin->canRoute($route);
+        });
+    }
+}

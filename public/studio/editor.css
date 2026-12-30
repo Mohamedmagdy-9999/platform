@@ -1,0 +1,16 @@
+html,body{margin:0;height:100%;overflow:hidden;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+body{display:flex;flex-direction:column}
+.ed-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#1e1b4b;color:#fff}
+.ed-bar form{margin:0}
+.ed-title{margin:0 8px}
+.ed-space{flex:1}
+.ed-btn{padding:7px 14px;border:1px solid rgba(255,255,255,.25);border-radius:8px;background:rgba(255,255,255,.08);color:inherit;font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
+.ed-btn option{color:#111}
+.ed-btn:disabled{opacity:.4;cursor:default}
+.ed-btn--main{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.ed-btn--go{background:#15803d;border-color:#15803d;color:#fff}
+.ed-canvas{flex:1;min-height:0}
+dialog{border:0;border-radius:14px;padding:22px;width:320px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog h2{margin-top:0;font-size:18px}
+dialog label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+dialog .ed-btn--main{width:100%}
